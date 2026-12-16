@@ -104,13 +104,6 @@ body{font-family:'Bai Jamjuree',sans-serif;background:#fff;color:#000;padding:20
   </div>
 </div>
 
-<div class="result" id="result">
-  <div class="result-title">Compare your reactions</div>
-  <div class="result-sub">Read the three descriptions below and compare them with how you reacted to the statements.</div>
-  <div class="profiles" id="profiles"></div>
-  <div class="closing">No profile is bad. There are patterns that work in some situations and get in the way in others. Notice which descriptions resonated with you.</div>
-</div>
-
 <script>
 var CARDS=[
   "I often reach a conclusion or decision before I have finished analysing.",
@@ -125,13 +118,6 @@ var CARDS=[
   "I don\u2019t always check my biases before making a decision."
 ];
 
-/* TODO: replace the three placeholders with the real profile titles and descriptions */
-var PROFILES=[
-  {title:"Profile 1 title",text:"Profile 1 description."},
-  {title:"Profile 2 title",text:"Profile 2 description."},
-  {title:"Profile 3 title",text:"Profile 3 description."}
-];
-
 var ROT=[-3,2.5,-1.5,3,-2.5,1.5,-3.5,2,-2,3];
 var COL=[0,1,3,4,5,2,3,0,4,1];
 
@@ -143,7 +129,6 @@ var zoneEls={a:document.querySelector('[data-zone=a]'),b:document.querySelector(
 function reset(){
   state={};locked=false;
   document.body.classList.remove('locked');
-  document.getElementById('result').classList.remove('show');
   render();
 }
 
@@ -247,12 +232,6 @@ document.getElementById('done').addEventListener('click',function(){
   locked=true;
   document.body.classList.add('locked');
   render();
-  document.getElementById('profiles').innerHTML=PROFILES.map(function(p,i){
-    return '<div class="profile"><div class="profile-num">Profile '+(i+1)+'</div><div class="profile-title">'+p.title+'</div><div class="profile-text">'+p.text+'</div></div>';
-  }).join('');
-  var res=document.getElementById('result');
-  res.classList.add('show');
-  setTimeout(function(){res.scrollIntoView({behavior:'smooth',block:'start'})},200);
 });
 
 document.getElementById('restart').addEventListener('click',reset);
